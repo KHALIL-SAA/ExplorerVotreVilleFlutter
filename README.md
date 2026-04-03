@@ -1,44 +1,32 @@
-# Explorez Votre Ville
+# Explorez Votre Ville (Flutter)
 
-Application Flutter de découverte urbaine: recherche de villes, consultation de la meteo, affichage de points d'interet, favoris, commentaires et carte interactive.
+Application Flutter de decouverte urbaine: recherche de villes, meteo, lieux d'interet, favoris, commentaires et carte interactive.
 
 ## Auteurs
 
 - SEDKAOUI Ilyes
 - SAADATE Khalil
 
-## Objectifs du projet
+## Objectif
 
-- Rechercher rapidement une ville.
-- Recuperer sa meteo en temps reel.
-- Explorer des lieux par categories.
-- Ajouter des lieux personnalises localement.
-- Noter/commenter les lieux.
-- Visualiser les lieux sur une carte.
+Permettre a un utilisateur de choisir une ville et d'explorer les lieux autour de lui avec une experience mobile moderne, tout en conservant ses donnees localement.
 
-## Fonctionnalites principales
+## Fonctionnalites
 
-- Recherche de villes via Nominatim (OpenStreetMap).
-- Meteo via OpenWeatherMap (temperature, description, icone).
-- Recuperation de lieux publics via Overpass API.
-- Gestion locale SQLite: villes, lieux, commentaires.
-- Gestion de preferences: theme clair/sombre, ville epinglee.
-- Architecture Provider pour la gestion d'etat.
+- Recherche de villes avec Nominatim.
+- Recuperation meteo en temps reel avec OpenWeatherMap.
+- Recherche de POI via Overpass API.
+- Ajout/modification/suppression de lieux locaux.
+- Notes et commentaires.
+- Gestion des favoris.
+- Carte interactive (Flutter Map).
+- Theme clair/sombre persistant.
 
-## Stack technique
-
-- Flutter / Dart
-- Provider
-- SQFlite + SQFlite FFI
-- Shared Preferences
-- HTTP
-- Flutter Map + latlong2
-- Geolocator
-
-## Structure du projet
+## Architecture technique
 
 ```text
 lib/
+  main.dart
   api/
     place_api_service.dart
     weather_api_service.dart
@@ -64,31 +52,42 @@ lib/
     custom_text_field.dart
     empty_state.dart
     loading_indicator.dart
-  main.dart
+
+assets/
+  captures_ecrans/
 ```
+
+## Technologies et dependances
+
+- Flutter / Dart
+- provider
+- sqflite + sqflite_common_ffi
+- shared_preferences
+- http
+- flutter_map + latlong2
+- geolocator
 
 ## Prerequis
 
-- Flutter SDK installe (version compatible Dart 3.9.x)
-- Android Studio / VS Code + extension Flutter
-- Un emulateur Android ou un appareil physique
-- Optionnel desktop: support Windows/Linux/macOS active
+- Flutter SDK (Dart 3.9.x compatible)
+- Emulateur Android/iOS, navigateur web ou desktop target
+- Connexion internet pour les API externes
 
 ## Installation
-
-Depuis le dossier de l'application:
 
 ```bash
 flutter pub get
 ```
 
-Lancer en mode debug:
+## Execution
+
+Run standard:
 
 ```bash
 flutter run
 ```
 
-Exemples de cibles:
+Cibles possibles:
 
 ```bash
 flutter run -d windows
@@ -98,16 +97,16 @@ flutter run -d chrome
 
 ## Configuration API
 
-Le service meteo utilise actuellement une cle OpenWeatherMap hardcodee dans `lib/api/weather_api_service.dart`.
+Le service meteo utilise une cle OpenWeatherMap dans `lib/api/weather_api_service.dart`.
 
-Pour une publication GitHub propre, recommande:
+Recommandation forte avant publication publique:
 
-- Remplacer la cle par une variable d'environnement ou un fichier non versionne.
-- Regenerer une cle avant la mise en production si la cle a deja ete exposee.
+1. Remplacer la cle hardcodee par une variable d'environnement.
+2. Regenerer la cle si elle a deja ete exposee.
 
-## Base de donnees locale
+## Donnees locales
 
-Tables principales:
+Base SQLite avec tables:
 
 - `cities`
 - `places`
@@ -118,35 +117,49 @@ Relations:
 - 1 ville -> N lieux
 - 1 lieu -> N commentaires
 
-## Flux d'utilisation
+## Workflow utilisateur
 
-1. Rechercher une ville depuis l'ecran principal.
-2. Consulter la meteo courante.
-3. Explorer les lieux proposes par categorie.
-4. Ajouter ou modifier un lieu personnel.
-5. Ouvrir la fiche d'un lieu pour noter et commenter.
-6. Visualiser le lieu sur la carte.
+1. Rechercher une ville.
+2. Afficher meteo et lieux proposes.
+3. Filtrer par categorie.
+4. Ajouter ou editer un lieu personnel.
+5. Consulter details, ajouter une note et un commentaire.
+6. Ouvrir la carte.
 
-## Captures d'ecran
+## Captures d'ecran (dans assets)
 
-Les captures sont disponibles dans:
+Les images sont stockees dans `assets/captures_ecrans/` et affichees ci-dessous.
 
-- `assets/captures_ecrans/Home_screen.png`
-- `assets/captures_ecrans/Darkmode.png`
-- `assets/captures_ecrans/Add_place.png`
-- `assets/captures_ecrans/editer_place.png`
-- `assets/captures_ecrans/Menu.png`
+### Ecran principal
 
-## Limites connues
+![Home](assets/captures_ecrans/Home_screen.png)
 
-- Certaines API publiques peuvent limiter le nombre de requetes.
-- La qualite des POI depend des donnees OpenStreetMap.
-- La cle meteo doit etre securisee avant diffusion large.
+### Mode sombre
 
-## Pistes d'amelioration
+![Dark mode](assets/captures_ecrans/Darkmode.png)
+
+### Ajout d'un lieu
+
+![Add place](assets/captures_ecrans/Add_place.png)
+
+### Edition d'un lieu
+
+![Edit place](assets/captures_ecrans/editer_place.png)
+
+### Menu
+
+![Menu](assets/captures_ecrans/Menu.png)
+
+## Limitations
+
+- Dependance a des API publiques (quota/latence).
+- Qualite POI dependante des donnees OSM.
+- Pas de synchronisation cloud native.
+
+## Roadmap
 
 - Authentification utilisateur.
-- Synchronisation cloud.
-- Cache offline avance.
-- Filtres de recherche plus riches.
+- Historique et recommandations de lieux.
+- Mode hors-ligne avance.
+- Synchronisation multi-appareils.
 
